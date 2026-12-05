@@ -32,7 +32,7 @@ jobs:
               env:
                 NODE_ENV: production
                 SHORT_SHA: ${{ needs.gather-info.outputs.commitish }}
-            command: bash cat /etc/os-release
+            command: cat /etc/os-release
 
           - os: macos-latest
             container: null
@@ -68,4 +68,4 @@ jobs:
     steps:
     - uses: actions/checkout@v6
     - name: Run tests
-      run: $ {{ matrix.command }}
+      run: ${{ matrix.command }}
