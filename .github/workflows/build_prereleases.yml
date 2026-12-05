@@ -32,7 +32,7 @@ jobs:
               env:
                 NODE_ENV: production
                 SHORT_SHA: ${{ needs.gather-info.outputs.commitish }}
-              command: cat /etc/os-release
+            command: cat /etc/os-release
 
           - os: macos-latest
             container: null
