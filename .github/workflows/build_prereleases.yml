@@ -1,0 +1,71 @@
+name: Cross-Platform Prerelease Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  gather-info:
+    runs-on: ubuntu-latest
+    outputs:
+      commitish: ${{ steps.set_output.outputs.commitish_value }}
+
+    steps:
+    - name: Get Short SHA
+      id: get_short_sha
+      run: echo "commitish_value=$(echo $GITHUB_SHA | cut -c1-7)" >> $GITHUB_ENV
+
+  build:
+    runs-on: ${{ matrix.os }}
+    needs: gather-info
+    container: ${{ matrix.container }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            container:
+              image: ubuntu:22.04
+              options: --privileged
+              volumes:
+                - ${{ github.workspace }}:/reporoot
+              env:
+                NODE_ENV: production
+                SHORT_SHA: ${{ needs.gather-info.outputs.commitish }}
+              command: cat /etc/os-release
+
+          - os: macos-latest
+            container: null
+            HOMEBREW_NO_AUTO_UPDATE: 1
+            HOMEBREW_NO_INSTALL_CLEANUP: 1
+            MACOSX_DEPLOYMENT_TARGET: 13
+            DOWNLOADQT: https://github.com/kevinhendricks/BuildSigilOnMac/releases/download/for_sigil_1.0.0/Qt6102_arm64.tar.xz
+            DOWNLOADPY: https://github.com/kevinhendricks/BuildSigilOnMac/releases/download/for_sigil_1.0.0/Python.framework_arm64.tar.xz
+            PY_VER: 3.14
+            QT: Qt6102
+            command: sw_vers && uname
+
+          - os: macos-15-intel
+            container: null
+            HOMEBREW_NO_AUTO_UPDATE: 1
+            HOMEBREW_NO_INSTALL_CLEANUP: 1
+            MACOSX_DEPLOYMENT_TARGET: 13
+            DOWNLOADQT: https://github.com/kevinhendricks/BuildSigilOnMac/releases/download/for_sigil_1.0.0/Qt6102.tar.xz
+            DOWNLOADPY: https://github.com/kevinhendricks/BuildSigilOnMac/releases/download/for_sigil_1.0.0/Python.framework.tar.xz
+            PY_VER: 3.14
+            QT: Qt6102
+            command: sw_vers && uname
+
+          - os: windows-2025-vs2026
+            container: null
+            BUILD_TYPE: Release
+            DOWNLOADQT: https://github.com/dougmassay/win-qtwebkit-5.212/releases/download/v5.212-1/Qt6.10.2ci_x64_VS2026a.7z
+            QT: Qt6.10.2
+            INNO: C:\Program Files (x86)\Inno Setup 6
+            PYTHON: \hostedtoolcache\windows\Python\3.14.2\x64
+            command: ver
+
+    steps:
+    - uses: actions/checkout@v6
+    - name: Run tests
+      run: $ {{ matrix.command }}
