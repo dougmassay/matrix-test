@@ -43,7 +43,7 @@ jobs:
             DOWNLOADPY: https://github.com/kevinhendricks/BuildSigilOnMac/releases/download/for_sigil_1.0.0/Python.framework_arm64.tar.xz
             PY_VER: 3.14
             QT: Qt6102
-            command: sw_vers && uname -r
+            command: sw_vers && uname -m
 
           - os: macos-15-intel
             container: null
@@ -54,7 +54,7 @@ jobs:
             DOWNLOADPY: https://github.com/kevinhendricks/BuildSigilOnMac/releases/download/for_sigil_1.0.0/Python.framework.tar.xz
             PY_VER: 3.14
             QT: Qt6102
-            command: sw_vers && uname
+            command: sw_vers && uname -m
 
           - os: windows-2025-vs2026
             container: null
