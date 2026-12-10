@@ -69,7 +69,7 @@ jobs:
             QT: Qt6.10.2
             INNO: C:\Program Files (x86)\Inno Setup 6
             PYTHON: C:\hostedtoolcache\windows\Python\3.14.2\x64
-            command: cmd /c ver && echo $PATH
+            command: cmd /c ver && $env:PATH
 
     steps:
     - uses: actions/checkout@v6
@@ -99,9 +99,9 @@ jobs:
       # Install if not already installed otherwise do nothing if already latest
       run: choco upgrade innosetup -y --no-progress
     - name: Install pip dependencies
+      if: runner.os == 'Windows'
       shell: cmd
       run: |
-        if: runner.os == 'Windows'
         python -m pip install --upgrade pip
         pip install six==1.17.0
         pip install html5lib==1.1
