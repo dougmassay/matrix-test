@@ -12,7 +12,7 @@ jobs:
     steps:
     - name: Get Short SHA
       id: get_short_sha
-      run: echo "commitish_value=$(echo $GITHUB_SHA | cut -c1-7)" >> $GITHUB_ENV
+      run: echo "commitish_value=$(echo $GITHUB_SHA | cut -c1-7)" >> $GITHUB_OUTPUT
 
   build:
     runs-on: ${{ matrix.os }}
