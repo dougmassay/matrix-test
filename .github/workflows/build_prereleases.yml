@@ -85,11 +85,37 @@ jobs:
       uses: actions/setup-python@v6
       with:
         python-version: 3.14.2
-    - name: Add Python to Windows path
+    #- name: Add Python to Windows path
+    #  if: runner.os == 'Windows'
+    #  shell: cmd
+    #  run: |
+    #    echo ${{ matrix.PYTHON }}\bin;${{ matrix.PYTHON }}\Scripts;%PATH% >> "%GITHUB_PATH%"
+    - name: Install cmake on Windows
+      if: runner.os == 'Windows'
+      uses: lukka/get-cmake@latest
+    - name: install InnoSetup
       if: runner.os == 'Windows'
       shell: cmd
+      # Install if not already installed otherwise do nothing if already latest
+      run: choco upgrade innosetup -y --no-progress
+    - name: Install pip dependencies
+      shell: cmd
       run: |
-        echo ${{ matrix.PYTHON }}\bin;${{ matrix.PYTHON }}\Scripts;%PATH% >> "%GITHUB_PATH%"
+        if: runner.os == 'Windows'
+        python -m pip install --upgrade pip
+        pip install six==1.17.0
+        pip install html5lib==1.1
+        pip install regex==2026.5.9
+        pip install css-parser==1.0.10
+        pip install cssselect==1.4.0
+        pip install urllib3==2.6.3
+        pip install certifi==2026.1.4
+        pip install dulwich==1.0.0
+        pip install chardet==5.2.0
+        pip install pillow==12.1.0
+        pip install lxml==6.0.2
+        pip install shiboken6==6.10.2
+        pip install PySide6==6.10.2
 
     - name: Download and Install Qt6 Python on macOS
       if: runner.os == 'macOS'
