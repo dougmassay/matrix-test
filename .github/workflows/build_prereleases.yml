@@ -32,7 +32,9 @@ jobs:
               env:
                 NODE_ENV: production
                 SHORT_SHA: ${{ needs.gather-info.outputs.commitish }}
-            command: cat /etc/os-release
+            DOWNLOADQT: null
+            DOWNLOADPY: null
+            command: cat /etc/os-release && echo $SHORT_SHA
 
           - os: macos-latest
             container: null
@@ -43,7 +45,7 @@ jobs:
             DOWNLOADPY: https://github.com/kevinhendricks/BuildSigilOnMac/releases/download/for_sigil_1.0.0/Python.framework_arm64.tar.xz
             PY_VER: 3.14
             QT: Qt6102
-            command: sw_vers && uname -m
+            command: sw_vers && uname -m && echo $SHORT_SHA && echo $PATH
 
           - os: macos-15-intel
             container: null
@@ -54,18 +56,62 @@ jobs:
             DOWNLOADPY: https://github.com/kevinhendricks/BuildSigilOnMac/releases/download/for_sigil_1.0.0/Python.framework.tar.xz
             PY_VER: 3.14
             QT: Qt6102
-            command: sw_vers && uname -m
+            command: sw_vers && uname -m && echo $SHORT_SHA && echo $PATH
 
           - os: windows-2025-vs2026
             container: null
             BUILD_TYPE: Release
             DOWNLOADQT: https://github.com/dougmassay/win-qtwebkit-5.212/releases/download/v5.212-1/Qt6.10.2ci_x64_VS2026a.7z
+            DOWNLOADPY: null
             QT: Qt6.10.2
             INNO: C:\Program Files (x86)\Inno Setup 6
-            PYTHON: \hostedtoolcache\windows\Python\3.14.2\x64
-            command: cmd /c ver
+            PYTHON: C:\hostedtoolcache\windows\Python\3.14.2\x64
+            command: cmd /c ver  & echo %SHORT_SHA% & echo %PATH%
 
     steps:
     - uses: actions/checkout@v6
+
+    - name: Install Qt6 on Windows
+      if: runner.os == 'Windows'
+      shell: cmd
+      run: |
+        cd ${{ runner.workspace }} & curl -L -o qt.7z "${{ matrix.DOWNLOADQT }}" & 7z x qt.7z -y
+        echo ${{ runner.workspace }}\${{ matrix.QT }}\bin;%PATH% >> "%GITHUB_PATH%"
+    - name: Install Python on Windows
+      if: runner.os == 'Windows'
+      uses: actions/setup-python@v6
+      with:
+        python-version: 3.14.2
+    - name: Add Python to Windows path
+      if: runner.os == 'Windows'
+      shell: cmd
+      run: |
+        echo ${{ matrix.PYTHON }}\bin;${{ matrix.PYTHON }}\Scripts;%PATH% >> "%GITHUB_PATH%"
+
+    - name: Download and Install Qt6 Python on macOS
+      if: runner.os == 'macOS'
+      shell: bash
+      working-directory: ${{runner.workspace}}
+      run: |
+        curl -L -o qt6.tar.xz ${{ matrix.DOWNLOADQT }} && tar xzf qt6.tar.xz; fi
+
+        if [[ -d ${{ runner.workspace }}/${{ matrix.QT }}/bin ]]; \
+        then cd ${{runner.workspace}}/${{ matrix.QT }}/bin && \
+        echo [Paths] > qt.conf && echo Prefix=.. >> qt.conf; fi
+
+        export MYQTHOME=${{ runner.workspace }}/${{ matrix.QT }}
+        echo ${MYQTHOME}/bin >> $GITHUB_PATH
+        cd ${{ runner.workspace }}
+
+        if [[ ! -d ${{ runner.workspace }}/Frameworks ]]; \
+        then mkdir Frameworks && cd ${{runner.workspace}}/Frameworks && \
+        curl -L -o python3.tar.xz ${{ matrix.DOWNLOADPY }} && tar xzf python3.tar.xz; fi
+
+        export MYDEST=${{runner.workspace}}/Frameworks
+        echo ${MYDEST}/Python.framework/Versions/${{ matrix.PY_VER }}/bin >> $GITHUB_PATH
+        echo "Qt6_DIR=${{runner.workspace}}/${{  matrix.QT }}/lib/cmake/Qt6" >> $GITHUB_ENV
+        echo "Qt6_Dir=${{runner.workspace}}/${{ matrix.QT }}/lib/cmake/Qt6" >> $GITHUB_ENV
+        echo "QT_PLUGIN_PATH=${{runner.workspace}}/${{ matrix.QT }}/plugins" >> $GITHUB_ENV      
+    
     - name: Run tests
       run: ${{ matrix.command }}
