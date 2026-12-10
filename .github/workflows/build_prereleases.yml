@@ -46,7 +46,7 @@ jobs:
             DOWNLOADPY: https://github.com/kevinhendricks/BuildSigilOnMac/releases/download/for_sigil_1.0.0/Python.framework_arm64.tar.xz
             PY_VER: 3.14
             QT: Qt6102
-            command: sw_vers && uname -m && echo $SHORT_SHA && echo $PATH
+            command: sw_vers && uname -m && echo $PATH
 
           - os: macos-15-intel
             container: null
@@ -58,7 +58,7 @@ jobs:
             DOWNLOADPY: https://github.com/kevinhendricks/BuildSigilOnMac/releases/download/for_sigil_1.0.0/Python.framework.tar.xz
             PY_VER: 3.14
             QT: Qt6102
-            command: sw_vers && uname -m && echo $SHORT_SHA && echo $PATH
+            command: sw_vers && uname -m && echo $PATH
 
           - os: windows-2025-vs2026
             container: null
@@ -69,7 +69,7 @@ jobs:
             QT: Qt6.10.2
             INNO: C:\Program Files (x86)\Inno Setup 6
             PYTHON: C:\hostedtoolcache\windows\Python\3.14.2\x64
-            command: cmd /c ver  & echo %SHORT_SHA% & echo %PATH%
+            command: cmd /c ver  & echo %PATH%
 
     steps:
     - uses: actions/checkout@v6
@@ -117,4 +117,6 @@ jobs:
         echo "QT_PLUGIN_PATH=${{runner.workspace}}/${{ matrix.QT }}/plugins" >> $GITHUB_ENV      
     
     - name: Run tests
-      run: ${{ matrix.command }}
+      run: | 
+        ${{ matrix.command }}
+        echo ${{ matrix.SHORT_SHA }}
