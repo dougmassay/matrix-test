@@ -49,7 +49,8 @@ jobs:
             QT: Qt6102
             INNO: null
             PYTHON: null
-            command: sw_vers && uname -m && echo $PATH
+            #command: sw_vers && uname -m && echo $PATH
+            command: bash ${{ github.workspace }}/.github/workflows/macprerelease.sh
 
           - os: macos-15-intel
             container: null
@@ -63,7 +64,8 @@ jobs:
             QT: Qt6102
             INNO: null
             PYTHON: null
-            command: sw_vers && uname -m && echo $PATH
+            #command: sw_vers && uname -m && echo $PATH
+            command: bash ${{ github.workspace }}/.github/workflows/macprerelease.sh
 
           - os: windows-2025-vs2026
             container: null
