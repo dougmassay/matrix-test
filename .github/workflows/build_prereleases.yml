@@ -171,9 +171,8 @@ jobs:
     - name: Create Build Environment
       shell: bash
       run: |
-        echo ${{runner.workspace}}
-        mkdir ${{runner.workspace}}/build
-        cd ${{runner.workspace}}/build
+        echo $RUNNER_WORKSPACE
+        mkdir $RUNNER_WORKSPACE/build
         qmake -v
         python --version
 
