@@ -24,6 +24,7 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
+            ARCH: x86_64
             container:
               image: ubuntu:22.04
               options: --privileged
@@ -31,13 +32,13 @@ jobs:
                 - ${{ github.workspace }}:/reporoot
               env:
                 SHORT_SHA: ${{ needs.gather-info.outputs.commitish }}
-
             PY_VER: null
             INNO: null
             PYTHON: null
             command: cat /etc/os-release && echo $SHORT_SHA
 
           - os: macos-latest
+            ARCH: arm64
             container: null
             HOMEBREW_NO_AUTO_UPDATE: 1
             HOMEBREW_NO_INSTALL_CLEANUP: 1
@@ -53,6 +54,7 @@ jobs:
             command: bash $GITHUB_WORKSPACE/.github/workflows/mac_prerelease.sh
 
           - os: macos-15-intel
+            ARCH: x86_64
             container: null
             HOMEBREW_NO_AUTO_UPDATE: 1
             HOMEBREW_NO_INSTALL_CLEANUP: 1
@@ -68,6 +70,7 @@ jobs:
             command: bash $GITHUB_WORKSPACE/.github/workflows/mac_prerelease.sh
 
           - os: windows-2025-vs2026
+            ARCH: x86_64
             container: null
             BUILD_TYPE: Release
             SHORT_SHA: ${{ needs.gather-info.outputs.commitish }}
@@ -85,7 +88,9 @@ jobs:
       QT: ${{ matrix.QT }}
       PYTHON: ${{ matrix.PYTHON }}
       INNO: ${{ matrix.INNO }}
-      
+
+    name: Build ${{ runner.os }} ${{ matrix.ARCH }}
+
     steps:
     - uses: actions/checkout@v6
 
@@ -108,14 +113,14 @@ jobs:
     - name: Install cmake on Windows
       if: runner.os == 'Windows'
       uses: lukka/get-cmake@latest
-    - name: install InnoSetup
+    - name: install InnoSetup on Windows
       if: runner.os == 'Windows'
       shell: cmd
       # Install if not already installed otherwise do nothing if already latest
       run: |
         choco upgrade innosetup -y --no-progress
         echo ${{ matrix.INNO }} >> $GITHUB_PATH
-    - name: Install pip dependencies
+    - name: Install pip dependencies on Windows
       if: runner.os == 'Windows'
       shell: cmd
       run: |
