@@ -5,6 +5,7 @@ on:
 
 jobs:
   gather-info:
+    name: Get Short SHA
     runs-on: ubuntu-latest
     outputs:
       commitish: ${{ steps.get_short_sha.outputs.commitish_value }}
