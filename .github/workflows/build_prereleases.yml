@@ -78,7 +78,7 @@ jobs:
             PYTHON: C:\hostedtoolcache\windows\Python\3.14.2\x64
             PY_VER: null
             #command: cmd /c ver && echo $env:PATH
-            command: $GITHUB_WORKSPACE/.github/workflows/win_prerelease.cmd
+            command: "%GITHUB_WORKSPACE%\\.github\\workflows\\win_prerelease.cmd"
     env:
       SHORT_SHA: ${{ matrix.SHORT_SHA }}
       PY_VER: ${{ matrix.PY_VER }}
