@@ -169,6 +169,7 @@ jobs:
         echo "QT_PLUGIN_PATH=${{runner.workspace}}/${{ matrix.QT }}/plugins" >> $GITHUB_ENV      
 
     - name: Create Build Environment
+      if: runner.os != 'Linux'
       shell: bash
       run: |
         echo $RUNNER_WORKSPACE
