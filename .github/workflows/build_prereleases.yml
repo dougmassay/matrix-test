@@ -174,7 +174,7 @@ jobs:
       shell: cmd
       run: ${{ matrix.command }}
 
-    - name: Run tests on everything else
+    - name: Run tests on Linux and macOS
       if: runner.os != 'Windows'
       shell: bash
       run: ${{ matrix.command }}
