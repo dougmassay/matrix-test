@@ -77,7 +77,8 @@ jobs:
             INNO: C:\Program Files (x86)\Inno Setup 6
             PYTHON: C:\hostedtoolcache\windows\Python\3.14.2\x64
             PY_VER: null
-            command: cmd /c ver && echo $env:PATH
+            #command: cmd /c ver && echo $env:PATH
+            command: $GITHUB_WORKSPACE/.github/workflows/win_prerelease.cmd
     env:
       SHORT_SHA: ${{ matrix.SHORT_SHA }}
       PY_VER: ${{ matrix.PY_VER }}
@@ -158,8 +159,13 @@ jobs:
         echo "Qt6_Dir=${{runner.workspace}}/${{ matrix.QT }}/lib/cmake/Qt6" >> $GITHUB_ENV
         echo "QT_PLUGIN_PATH=${{runner.workspace}}/${{ matrix.QT }}/plugins" >> $GITHUB_ENV      
     
-    - name: Run tests
+    - name: Run tests on Windows
+      if: runner.os == 'Windows'
+      shell: cmd
+      run: ${{ matrix.command }}
+
+    - name: Run tests on everything else
+      if: runner.os != 'Windows'
       shell: bash
-      run: | 
-        ${{ matrix.command }}
-        echo ${{ matrix.SHORT_SHA }}
+      run: ${{ matrix.command }}
+
