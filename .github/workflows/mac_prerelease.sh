@@ -6,13 +6,13 @@ echo "PATH = ${PATH}"
 
 echo "Qt6_DIR = ${Qt6_DIR}"
 echo "Qt6_Dir = ${Qt6_Dir}"
-echo "SHORT_SHA = ${{ matrix.SHORT_SHA }}"
+echo "SHORT_SHA = ${SHORT_SHA}"
 echo "QT_PLUGIN_PATH = ${QT_PLUGIN_PATH}"
 
 echo "PY_VER = ${PY_VER}"
 echo "QT = ${QT}"
 echo "PYTHON = ${PYTHON}"
-echo "INNO = ${INNO}
+echo "INNO = ${INNO}"
 
 which cmake
 which python
