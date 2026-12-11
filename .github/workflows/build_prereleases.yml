@@ -167,7 +167,16 @@ jobs:
         echo "Qt6_DIR=${{runner.workspace}}/${{  matrix.QT }}/lib/cmake/Qt6" >> $GITHUB_ENV
         echo "Qt6_Dir=${{runner.workspace}}/${{ matrix.QT }}/lib/cmake/Qt6" >> $GITHUB_ENV
         echo "QT_PLUGIN_PATH=${{runner.workspace}}/${{ matrix.QT }}/plugins" >> $GITHUB_ENV      
-    
+
+    - name: Create Build Environment
+      shell: bash
+      run: |
+        echo ${{runner.workspace}}
+        mkdir ${{runner.workspace}}/build
+        cd ${{runner.workspace}}/build
+        qmake -v
+        python --version
+
     - name: Build on Windows
       if: runner.os == 'Windows'
       shell: cmd
