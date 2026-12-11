@@ -174,7 +174,7 @@ jobs:
       shell: cmd
       run: ${{ matrix.command }}
 
-    - name: Build on Linux and macOS
+    - name: Build on everything else
       if: runner.os != 'Windows'
       shell: bash
       run: ${{ matrix.command }}
