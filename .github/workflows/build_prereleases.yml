@@ -194,12 +194,13 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         # Artifact name
-        name: ${{ matrix.NAME }}-${{ matrix.ARCH }}.build
+        #name: ${{ matrix.NAME }}-${{ matrix.ARCH }}.build
         path: |
           ${{github.workspace}}/Sigil*.AppImage
           ${{github.workspace}}/Sigil.app*
           ${{github.workspace}}/Sigil*.exe
         retention-days: 1
+        archive: false
 
   upload:
     name: Create release and upload artifacts
@@ -217,4 +218,4 @@ jobs:
         run: |
           wget -q https://github.com/TheAssassin/pyuploadtool/releases/download/continuous/pyuploadtool-x86_64.AppImage
           chmod +x pyuploadtool-x86_64.AppImage
-          GITHUB_CONTINUOUS_RELEASE_TYPE=prerelease GITHUB_CONTINUOUS_RELEASE_NAME="Sigil Bugfix Release" ./pyuploadtool-x86_64.AppImage **/Sigil*.AppImage **/Sigil.app* **/Sigil*.exe
+          GITHUB_CONTINUOUS_RELEASE_TYPE=prerelease GITHUB_CONTINUOUS_RELEASE_NAME="Sigil Bugfix Release" ./pyuploadtool-x86_64.AppImage **/Sigil.app* **/Sigil*.exe **/Sigil*.AppImage 
