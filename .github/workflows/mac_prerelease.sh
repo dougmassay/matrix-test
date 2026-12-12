@@ -11,9 +11,9 @@ echo "QT_PLUGIN_PATH = ${QT_PLUGIN_PATH}"
 
 echo "PY_VER = ${PY_VER}"
 echo "QT = ${QT}"
-echo "PYTHON = ${PYTHON}"
-echo "INNO = ${INNO}"
 
 which cmake
 which python
 which qmake
+
+cat "This is the macOS ${ARCH} Release" >> ${GITHUB_WORKSPACE}/Sigil.app-$SHORT_SHA-Mac-$ARCH.tar.xz

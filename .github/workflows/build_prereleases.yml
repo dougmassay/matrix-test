@@ -75,7 +75,7 @@ jobs:
 
           - os: windows-2025-vs2026
             NAME: Windows
-            ARCH: x86_64
+            ARCH: x64
             container: null
             BUILD_TYPE: Release
             SHORT_SHA: ${{ needs.gather-info.outputs.commitish }}
@@ -93,6 +93,7 @@ jobs:
       QT: ${{ matrix.QT }}
       PYTHON: ${{ matrix.PYTHON }}
       INNO: ${{ matrix.INNO }}
+      ARCH: ${{ matrix.ARCH }}
 
     name: Build ${{ matrix.NAME }} ${{ matrix.ARCH }}
 
