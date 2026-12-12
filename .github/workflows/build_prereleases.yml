@@ -36,7 +36,8 @@ jobs:
             PY_VER: null
             INNO: null
             PYTHON: null
-            command: cat /etc/os-release && echo $SHORT_SHA
+            #command: cat /etc/os-release && echo $SHORT_SHA
+            command: bash $GITHUB_WORKSPACE/.github/workflows/linux_prerelease.sh
 
           - os: macos-latest
             NAME: macOS
