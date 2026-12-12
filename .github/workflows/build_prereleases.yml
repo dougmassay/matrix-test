@@ -177,7 +177,7 @@ jobs:
         echo $RUNNER_WORKSPACE
         mkdir $RUNNER_WORKSPACE/build
         qmake -v
-        python --version
+        python3 --version
 
     - name: Build on Windows
       if: runner.os == 'Windows'
