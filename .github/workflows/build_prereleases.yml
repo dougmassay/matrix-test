@@ -190,3 +190,25 @@ jobs:
       shell: bash
       run: ${{ matrix.command }}
 
+    - name: Upload artifact
+      uses: actions/upload-artifact@v7
+      with:
+        # Artifact name
+        name: ${{ matrix.NAME-${{ matrix.ARCH }}.build
+        path: |
+          ${{github.workspace}}/Sigil*.AppImage
+          ${{github.workspace}}/Sigil.app*
+          ${{github.workspace}}/Sigil*.exe
+        retention-days: 1
+
+  upload:
+    name: Create release and upload artifacts
+    needs:
+      - build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v8
+      - name: Inspect directory after downloading artifacts
+        run: ls -alFR
+
