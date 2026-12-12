@@ -16,4 +16,4 @@ which cmake
 which python
 which qmake
 
-cat "This is the macOS ${ARCH} Release" >> ${GITHUB_WORKSPACE}/Sigil.app-$SHORT_SHA-Mac-$ARCH.tar.xz
+echo "This is the macOS ${ARCH} Release" >> ${GITHUB_WORKSPACE}/Sigil.app-$SHORT_SHA-Mac-$ARCH.tar.xz
