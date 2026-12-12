@@ -36,8 +36,8 @@ jobs:
             PY_VER: null
             INNO: null
             PYTHON: null
-            #command: cat /etc/os-release && echo $SHORT_SHA
-            command: bash $GITHUB_WORKSPACE/.github/workflows/linux_prerelease.sh
+            command: cat /etc/os-release && echo $SHORT_SHA
+            #command: bash $GITHUB_WORKSPACE/.github/workflows/linux_prerelease.sh
 
           - os: macos-latest
             NAME: macOS
@@ -160,8 +160,9 @@ jobs:
         cd ${{ runner.workspace }}
 
         if [[ ! -d ${{ runner.workspace }}/Frameworks ]]; \
-        then mkdir Frameworks && cd ${{runner.workspace}}/Frameworks && \
-        curl -L -o python3.tar.xz ${{ matrix.DOWNLOADPY }} && tar xzf python3.tar.xz; fi
+        then mkdir Frameworks; fi
+        cd ${{runner.workspace}}/Frameworks && \
+        curl -L -o python3.tar.xz ${{ matrix.DOWNLOADPY }} && tar xzf python3.tar.xz
 
         export MYDEST=${{runner.workspace}}/Frameworks
         echo ${MYDEST}/Python.framework/Versions/${{ matrix.PY_VER }}/bin >> $GITHUB_PATH
