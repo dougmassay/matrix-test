@@ -211,4 +211,10 @@ jobs:
         uses: actions/download-artifact@v8
       - name: Inspect directory after downloading artifacts
         run: ls -alFR
-
+      - name: Create release and upload artifacts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          wget -q https://github.com/TheAssassin/pyuploadtool/releases/download/continuous/pyuploadtool-x86_64.AppImage
+          chmod +x pyuploadtool-x86_64.AppImage
+          GITHUB_CONTINUOUS_RELEASE_TYPE=prerelease GITHUB_CONTINUOUS_RELEASE_NAME="Sigil Bugfix Release" ./pyuploadtool-x86_64.AppImage **/Sigil*.AppImage **/Sigil.app* **/Sigil*.exe
