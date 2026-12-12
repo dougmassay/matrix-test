@@ -203,6 +203,7 @@ jobs:
         archive: false
 
   upload:
+    permissions: write-all
     name: Create release and upload artifacts
     needs:
       - build
