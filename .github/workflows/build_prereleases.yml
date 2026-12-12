@@ -194,7 +194,7 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         # Artifact name
-        name: ${{ matrix.NAME-${{ matrix.ARCH }}.build
+        name: ${{ matrix.NAME }}-${{ matrix.ARCH }}.build
         path: |
           ${{github.workspace}}/Sigil*.AppImage
           ${{github.workspace}}/Sigil.app*
