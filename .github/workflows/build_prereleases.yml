@@ -31,7 +31,7 @@ jobs:
               image: ubuntu:22.04
               options: --privileged
               volumes:
-                - ${{ github.workspace }}:/reporoot
+                - ${GITHUB_WORKSPACE}:/reporoot
             SHORT_SHA: ${{ needs.gather-info.outputs.commitish }}
             PY_VER: null
             INNO: null
