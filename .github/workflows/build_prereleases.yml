@@ -31,7 +31,7 @@ jobs:
               image: ubuntu:22.04
               options: --privileged
               volumes:
-                - $GITHUB_WORKSPACE:/reporoot
+                - /__w/matrix-test/matrix-test:/reporoot
             SHORT_SHA: ${{ needs.gather-info.outputs.commitish }}
             PY_VER: null
             INNO: null
